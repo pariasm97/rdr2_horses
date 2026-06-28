@@ -48,15 +48,15 @@ rdr2-horses/
 ├── index.html   — page structure
 ├── style.css    — all styles (dark + light mode)
 ├── data.js      — all 60+ horse records + image URL helper
+├── details.js   — all 60+ horse detail information
 ├── app.js       — rendering, filtering, sorting, chart logic
 └── README.md    — this file
 ```
 
 ## Images
 
-Horse images are fetched at runtime from the RDR2 Fandom Wiki
-(`reddead.fandom.com`). If a coat image isn't found, the card shows a
-fallback horse emoji. An internet connection is required for images to load.
+Horse images are fetched from imagesn folder. If a coat image isn't found, the card shows a
+fallback horse emoji
 
 ## Notes
 
