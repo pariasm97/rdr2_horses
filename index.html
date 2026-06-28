@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDR2 Horse Database</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-icon">🐎</span>
+        <div>
+          <h1>RDR2 Horse Database</h1>
+          <p class="header-sub">All 19 breeds · 60+ coats · complete stats · story mode guide</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls-bar">
+      <div class="control-group">
+        <label for="typeFilter">Type</label>
+        <select id="typeFilter">
+          <option value="all">All types</option>
+          <option value="Race">Race</option>
+          <option value="War">War</option>
+          <option value="Work">Work</option>
+          <option value="Draft">Draft</option>
+          <option value="Superior">Superior</option>
+          <option value="Riding">Riding</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="breedFilter">Breed</label>
+        <select id="breedFilter">
+          <option value="all">All breeds</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="sortFilter">Sort by</label>
+        <select id="sortFilter">
+          <option value="tier">Tier</option>
+          <option value="spd">Speed</option>
+          <option value="hp">Health</option>
+          <option value="sta">Stamina</option>
+          <option value="acc">Acceleration</option>
+          <option value="total">Total stats</option>
+          <option value="combat">Combat suitability</option>
+        </select>
+      </div>
+      <div class="count-label" id="countLabel"></div>
+    </section>
+
+    <section class="legend-section">
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot race"></span>Race</span>
+        <span class="legend-item"><span class="legend-dot war"></span>War</span>
+        <span class="legend-item"><span class="legend-dot work"></span>Work</span>
+        <span class="legend-item"><span class="legend-dot draft"></span>Draft</span>
+        <span class="legend-item"><span class="legend-dot superior"></span>Superior</span>
+        <span class="legend-item"><span class="legend-dot riding"></span>Riding</span>
+        <span class="legend-item"><span class="legend-dot mixed"></span>Mixed</span>
+        <span class="legend-item best-legend">★ Best coat of breed</span>
+        <span class="legend-item click-hint">🖱 Click any card for story info</span>
+      </div>
+    </section>
+
+    <section class="cards-section" id="tierContainer"></section>
+
+    <div class="section-divider">
+      <span class="section-label">Speed vs. Health — all coats</span>
+    </div>
+
+    <section class="chart-section">
+      <div class="chart-legend-row">
+        <span class="legend-item"><span class="legend-dot race"></span>Race</span>
+        <span class="legend-item"><span class="legend-dot war"></span>War</span>
+        <span class="legend-item"><span class="legend-dot work"></span>Work</span>
+        <span class="legend-item"><span class="legend-dot draft"></span>Draft</span>
+        <span class="legend-item"><span class="legend-dot superior"></span>Superior</span>
+        <span class="legend-item"><span class="legend-dot riding"></span>Riding</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="scatterChart"></canvas>
+      </div>
+    </section>
+
+    <section class="info-box">
+      <div class="info-icon">ℹ️</div>
+      <div class="info-text">
+        <strong>About bravery:</strong> All horses share the same base bravery stat. It increases by +1 at bonding levels 2, 3, and 4 — so max-bonded horses gain +3 bravery regardless of breed. Combat suitability reflects each breed's natural <em>temperament</em>, not a numbered stat.
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Modal overlay ───────────────────────────────────────────────────── -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalBox">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+      <div class="modal-hero">
+        <img class="modal-img" id="modalImg" src="" alt="" />
+        <div class="modal-hero-info">
+          <div class="modal-tier-badge" id="modalTier"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-coat" id="modalCoat"></div>
+          <div class="modal-pills" id="modalPills"></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-stats-section">
+          <div class="modal-section-label">Stats</div>
+          <div class="modal-stat-bars" id="modalStats"></div>
+        </div>
+
+        <div class="modal-info-section">
+          <div class="modal-section-label">Story mode — how to get it</div>
+          <div id="modalAcquisition">
+            <div class="modal-info-row" id="modalChapter"></div>
+            <div class="modal-info-row" id="modalHow"></div>
+            <div class="modal-info-row" id="modalWild"></div>
+            <div class="modal-stables" id="modalStables"></div>
+            <div class="modal-notes" id="modalNotes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="details.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
